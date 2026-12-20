@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildWise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/builder.css">
+  <link rel="stylesheet" href="css/shops.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="buildwise-loading" class="buildwise-loading" role="status" aria-label="BuildWise se učitava">
+    <div class="buildwise-loading-content">
+      <svg class="buildwise-logo" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="buildwise-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#71a2ff"/>
+            <stop offset="1" stop-color="#4f8cff"/>
+          </linearGradient>
+        </defs>
+        <circle class="logo-ring logo-ring-outer" cx="60" cy="60" r="49"/>
+        <circle class="logo-ring logo-ring-inner" cx="60" cy="60" r="35"/>
+        <path class="logo-mark" d="M37 34h29c12 0 19 6 19 15 0 6-3 10-9 13 8 2 12 7 12 15 0 11-8 18-23 18H37V34zm18 15v10h10c4 0 6-2 6-5s-2-5-6-5H55zm0 24v11h11c5 0 8-2 8-6s-3-5-8-5H55z"/>
+        <circle class="logo-pulse" cx="60" cy="60" r="56"/>
+      </svg>
+      <div class="buildwise-name">BUILDWISE</div>
+      <div class="buildwise-made">made by Mehmedalija</div>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- BOČNI MENI -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">⚙️</span>
+        <h1>Pametni <span>PC Builder</span></h1>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-page="komponente">
+          <span class="icon">🖥️</span>
+          <span class="label">Odabir komponenti</span>
+        </button>
+
+        <button class="menu-item" data-page="builder">
+          <span class="icon">🧩</span>
+          <span class="label">3D PC Builder</span>
+        </button>
+
+        <button class="menu-item" data-page="kompatibilnost">
+          <span class="icon">🔌</span>
+          <span class="label">Kompatibilnost</span>
+        </button>
+
+        <button class="menu-item" data-page="bottleneck">
+          <span class="icon">📉</span>
+          <span class="label">Bottleneck</span>
+        </button>
+
+        <button class="menu-item" data-page="fps">
+          <span class="icon">🎮</span>
+          <span class="label">FPS procjena</span>
+        </button>
+
+        <button class="menu-item" data-page="assistant">
+          <span class="icon">✨</span>
+          <span class="label">AI Asistent</span>
+        </button>
+
+        <button class="menu-item" data-page="shops">
+          <span class="icon">🛒</span>
+          <span class="label">Trgovine BiH</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>v0.1 • u izradi</small>
+      </div>
+    </aside>
+
+    <!-- GLAVNI SADRŽAJ -->
+    <main class="content">
+      <h2 id="page-title">Odabir komponenti</h2>
+      <p id="page-desc">Unesi budžet i namjenu, a mi ćemo predložiti sklop.</p>
+
+      <!-- STRANICA: ODABIR KOMPONENTI -->
+      <section id="konfigurator" class="card">
+        <label for="opis">Opiši kakav računar želiš</label>
+        <textarea id="opis" rows="3" placeholder="Npr. Želim tihi računar za igranje i streamanje..."></textarea>
+
+        <div class="row">
+          <div>
+            <label for="budzet">Budžet (KM)</label>
+            <input type="number" id="budzet" min="600" step="100" value="1500">
+          </div>
+          <div>
+            <label for="namjena">Namjena</label>
+            <select id="namjena">
+              <option value="gaming">Igranje (gaming)</option>
+              <option value="kancelarija">Kancelarija / škola</option>
+              <option value="editing">Montaža / dizajn</option>
+              <option value="programiranje">Programiranje</option>
+            </select>
+          </div>
+          <div>
+            <label for="brend">Procesor</label>
+            <select id="brend">
+              <option value="bilo">Svejedno</option>
+              <option value="Intel">Intel</option>
+              <option value="AMD">AMD</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-generisi" class="btn-primary">🤖 Predloži konfiguraciju</button>
+        <div id="rezultat"></div>
+      </section>
+
+      <!-- STRANICA: AI ASISTENT -->
+      <section id="assistant-sekcija" class="assistant-page" style="display: none;">
+        <div class="assistant-header">
+          <div>
+            <span class="eyebrow">BUILDWISE AI</span>
+            <h2>Asistent za sastavljanje računara</h2>
+            <p>Reci mi budžet i šta želiš da koristiš — npr. „Gaming 1800 KM, tihi sklop, RTX 5090”.</p>
+          </div>
+          <span class="assistant-status"><span></span> Lokalni asistent spreman</span>
+        </div>
+
+        <div class="assistant-layout">
+          <div class="assistant-chat">
+            <div id="assistant-messages" class="assistant-messages" aria-live="polite">
+              <div class="assistant-message bot">
+                <span class="assistant-avatar">AI</span>
+                <div>
+                  <strong>BUILDWISE AI</strong>
+                  <p>Želiš li gaming, rad, montažu ili kancelariju? Pošalji mi budžet i želje, a ja ću predložiti kompletan sklop.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="assistant-suggestions" class="assistant-suggestions">
+              <button type="button" data-prompt="Gaming sklop za 1800 KM">Gaming 1800 KM</button>
+              <button type="button" data-prompt="Tihi kancelarijski računar za 1200 KM">Tihi kancelarijski sklop</button>
+              <button type="button" data-prompt="Računar za montažu i 3D za 3000 KM">Montaža i 3D</button>
+              <button type="button" data-prompt="Šta znači bottleneck?">Šta je bottleneck?</button>
+            </div>
+
+            <form id="assistant-form" class="assistant-form">
+              <input id="assistant-input" type="text" autocomplete="off" placeholder="Npr. Gaming 2000 KM, 32 GB RAM, tiho..." aria-label="Poruka za AI asistenta">
+              <button type="submit">Pošalji</button>
+            </form>
+          </div>
+
+          <aside class="assistant-side">
+            <h3>Šta mogu da radim?</h3>
+            <ul>
+              <li>Predložiti sklop prema budžetu</li>
+              <li>Odabrati komponente za gaming, rad ili montažu</li>
+              <li>Provjeriti kompatibilnost</li>
+              <li>Objasniti bottleneck i PSU snagu</li>
+              <li>Primijeniti preporuku u 3D builderu</li>
+            </ul>
+            <div class="assistant-note">
+              <strong>Napomena</strong>
+              <p>Asistent trenutno koristi lokalna pravila i bazu proizvoda. Ne šalje poruke na vanjski AI servis.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- STRANICA: KOMPATIBILNOST -->
+      <section id="provjera" class="card" style="display: none;">
+        <div class="row">
+          <div>
+            <label for="p-cpu">Procesor</label>
+            <select id="p-cpu"></select>
+          </div>
+          <div>
+            <label for="p-mb">Matična ploča</label>
+            <select id="p-mb"></select>
+          </div>
+          <div>
+            <label for="p-ram">RAM</label>
+            <select id="p-ram"></select>
+          </div>
+          <div>
+            <label for="p-gpu">Grafička</label>
+            <select id="p-gpu"></select>
+          </div>
+          <div>
+            <label for="p-psu">Napajanje</label>
+            <select id="p-psu"></select>
+          </div>
+          <div>
+            <label for="p-kuciste">Kućište</label>
+            <select id="p-kuciste"></select>
+          </div>
+          <div>
+            <label for="p-hladnjak">Hladnjak procesora</label>
+            <select id="p-hladnjak"></select>
+          </div>
+        </div>
+
+        <div class="akcije">
+          <button id="btn-ispravan" class="btn-sekundarni">✅ Primjer ispravnog sklopa</button>
+          <button id="btn-primjer" class="btn-sekundarni">❌ Primjer s greškama</button>
+          <button id="btn-ocisti" class="btn-sekundarni">🗑️ Očisti</button>
+        </div>
+
+        <div id="provjera-rezultat"></div>
+      </section>
+
+      <!-- STRANICA: BOTTLENECK -->
+      <section id="bottleneck-sekcija" class="card" style="display: none;">
+        <div class="row">
+          <div>
+            <label for="bn-cpu">Procesor</label>
+            <select id="bn-cpu"></select>
+          </div>
+          <div>
+            <label for="bn-gpu">Grafička</label>
+            <select id="bn-gpu"></select>
+          </div>
+          <div>
+            <label for="bn-namjena">Namjena</label>
+            <select id="bn-namjena">
+              <option value="gaming">Igranje (gaming)</option>
+              <option value="editing">Montaža / 3D</option>
+              <option value="kancelarija">Kancelarija / programiranje</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" id="bn-gaming-opcije">
+          <div>
+            <label for="bn-rezolucija">Rezolucija</label>
+            <select id="bn-rezolucija">
+              <option value="1080p">1080p (Full HD)</option>
+              <option value="1440p">1440p (QHD)</option>
+              <option value="4k">4K</option>
+            </select>
+          </div>
+          <div>
+            <label for="bn-stil">Vrsta igara</label>
+            <select id="bn-stil">
+              <option value="mix">Mješovito</option>
+              <option value="aaa">Zahtjevne igre, visoka grafika</option>
+              <option value="esport">Esport / visok FPS (144+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="akcije">
+          <button id="btn-bn-cpu" class="btn-sekundarni">⚠️ Primjer: slab procesor</button>
+          <button id="btn-bn-balans" class="btn-sekundarni">✅ Primjer: dobar balans</button>
+          <button id="btn-bn-ocisti" class="btn-sekundarni">🗑️ Očisti</button>
+        </div>
+
+        <div id="bottleneck-rezultat"></div>
+      </section>
+
+      <!-- STRANICA: FPS PROCJENA -->
+      <section id="fps-sekcija" class="card" style="display: none;">
+        <div class="fps-oznaka">⚠️ PROCJENA, a ne mjerenje. Stvarni FPS može se razlikovati.</div>
+
+        <div class="row">
+          <div>
+            <label for="fps-cpu">Procesor</label>
+            <select id="fps-cpu"></select>
+          </div>
+          <div>
+            <label for="fps-gpu">Grafička</label>
+            <select id="fps-gpu"></select>
+          </div>
+          <div>
+            <label for="fps-ram">RAM</label>
+            <select id="fps-ram"></select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="fps-igra">Igra</label>
+            <select id="fps-igra"></select>
+          </div>
+          <div>
+            <label for="fps-upscaling">Skaliranje slike</label>
+            <select id="fps-upscaling">
+              <option value="off">Isključeno (nativna rezolucija)</option>
+              <option value="on">DLSS / FSR / XeSS (Quality)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="akcije">
+          <button id="btn-fps-budzet" class="btn-sekundarni">💸 Primjer: budžet sklop</button>
+          <button id="btn-fps-high" class="btn-sekundarni">🚀 Primjer: jak sklop</button>
+          <button id="btn-fps-ocisti" class="btn-sekundarni">🗑️ Očisti</button>
+        </div>
+
+        <div id="fps-rezultat"></div>
+      </section>
+
+      <!-- STRANICA: 3D PC BUILDER -->
+      <section id="builder-sekcija" class="builder-page" style="display: none;">
+        <div class="builder-toolbar">
+          <span class="eyebrow">BUILDWISE 3D PC BUILDER</span>
+          <span id="compatibility-status" class="status-pill">Provjera kompatibilnosti...</span>
+        </div>
+
+        <div class="builder-layout">
+          <aside class="component-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">KONFIGURACIJA</span>
+                <h1>Odaberi komponente</h1>
+              </div>
+              <button id="reset-build" class="icon-button" type="button" title="Vrati početni sklop">↺</button>
+            </div>
+
+            <div id="category-tabs" class="category-tabs" aria-label="Kategorije komponenti"></div>
+            <div id="product-list" class="product-list"></div>
+          </aside>
+
+          <section class="viewer-column">
+            <div id="viewer" class="viewer" aria-label="Interaktivni 3D prikaz računara">
+              <div class="viewer-label">
+                <span class="live-dot"></span>
+                <span id="view-label">INTERIOR VIEW</span>
+              </div>
+
+              <div class="viewer-tools">
+                <button id="view-exterior" class="tool-button" type="button">Eksterijer</button>
+                <button id="view-interior" class="tool-button active" type="button">Interior</button>
+                <button id="view-exploded" class="tool-button" type="button">Exploded</button>
+              </div>
+
+              <div class="camera-tools">
+                <button id="panel-toggle" class="round-button" type="button" title="Otvori/zatvori stakleni panel">◫</button>
+                <button id="reset-camera" class="round-button" type="button" title="Vrati kameru">⌂</button>
+              </div>
+
+              <div id="viewer-hint" class="viewer-hint">Klikni komponentu za detalje · Povuci za rotaciju · Scroll za zoom</div>
+              <div id="loading-overlay" class="loading-overlay">
+                <span class="loader"></span>
+                <span>Priprema 3D scena...</span>
+              </div>
+            </div>
+
+            <div class="quick-specs">
+              <span id="quick-case">Kućište: —</span>
+              <span id="quick-board">Ploča: —</span>
+              <span id="quick-clearance">GPU clearance: —</span>
+            </div>
+            <div id="compatibility-details" class="compatibility-details" hidden></div>
+          </section>
+
+          <aside class="summary-panel">
+            <div class="summary-heading">
+              <span class="eyebrow">TVOJ SKLOP</span>
+              <h2>Build summary</h2>
+            </div>
+            <div id="build-summary" class="build-summary"></div>
+            <div class="summary-total">
+              <span>Ukupno</span>
+              <strong id="total-price">0 KM</strong>
+            </div>
+            <button id="compatibility-list-button" class="compatibility-list-button" type="button">
+              <span>Provjeri sve kompatibilnosti</span>
+              <b id="compatibility-count">0</b>
+            </button>
+            <button id="export-build" class="export-button" type="button">Spremi konfiguraciju</button>
+          </aside>
+        </div>
+
+      </section>
+
+      <!-- STRANICA: TRGOVINE -->
+      <section id="shops-sekcija" class="shops-page" style="display: none;">
+        <div class="shops-hero">
+          <div>
+            <span class="eyebrow">TRGOVINE U BOSNI I HERCEGOVINI</span>
+            <h2>Najbolje trgovine za IT opremu</h2>
+            <p>Pregled početnih stranica, procjena cijena, dostave i pristupačnosti. Rangiranje je informativno i zasnovano na javnim informacijama početne stranice.</p>
+          </div>
+          <div class="shops-hero-stat">
+            <strong id="shops-count">24</strong>
+            <span>trgovine</span>
+          </div>
+        </div>
+
+        <div class="shops-controls">
+          <label for="shops-sort">Poredaj po</label>
+          <select id="shops-sort">
+            <option value="overall">Ukupnom rangu</option>
+            <option value="price">Najboljoj cijeni</option>
+            <option value="delivery">Najboljoj dostavi</option>
+            <option value="access">Najboljoj pristupačnosti</option>
+            <option value="availability">Najvećem izboru</option>
+          </select>
+          <label for="shops-city">Grad</label>
+          <select id="shops-city">
+            <option value="all">Sve lokacije</option>
+            <option value="Sarajevo">Sarajevo</option>
+            <option value="Lukavica">Lukavica</option>
+            <option value="Kiseljak">Kiseljak</option>
+            <option value="Mostar">Mostar</option>
+            <option value="Cazin">Cazin</option>
+            <option value="Zenica">Zenica</option>
+            <option value="Tuzla">Tuzla</option>
+            <option value="Banja Luka">Banja Luka</option>
+            <option value="Online">Online dostava BiH</option>
+          </select>
+        </div>
+
+        <div id="shops-grid" class="shops-grid"></div>
+      </section>
+    </main>
+
+    <div id="spec-modal" class="spec-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="spec-card">
+        <button id="spec-close" class="spec-close" type="button" aria-label="Zatvori">×</button>
+        <span id="spec-category" class="eyebrow"></span>
+        <h2 id="spec-name"></h2>
+        <p id="spec-description"></p>
+        <dl id="spec-details"></dl>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="compatibility-modal" class="compatibility-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="compatibility-modal-card">
+        <button id="compatibility-modal-close" class="compatibility-modal-close" type="button" aria-label="Zatvori">×</button>
+        <span class="eyebrow">PROVJERA SKLOPA</span>
+        <h2 id="compatibility-modal-title">Sve kompatibilnosti</h2>
+        <p id="compatibility-modal-description">Pregled svih provjera za trenutno odabrane komponente.</p>
+        <div id="compatibility-modal-list" class="compatibility-modal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function prikaziLoadingEkran() {
+      const loading = document.getElementById("buildwise-loading");
+      if (!loading) return;
+
+      const startedAt = performance.now();
+      const minimumDuration = 5000;
+      let hidden = false;
+      const hide = () => {
+        if (hidden) return;
+        hidden = true;
+        loading.classList.add("is-leaving");
+        loading.addEventListener("transitionend", () => loading.remove(), { once: true });
+        setTimeout(() => loading.remove(), 900);
+      };
+
+      window.addEventListener("load", () => {
+        const remaining = minimumDuration - (performance.now() - startedAt);
+        setTimeout(hide, Math.max(0, remaining));
+      }, { once: true });
+      setTimeout(hide, minimumDuration);
+    })();
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/compact.js"></script>
+  <script src="js/bottleneck.js"></script>
+  <script src="js/fps.js"></script>
+  <script src="js/guides.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shops.js"></script>
+  <script src="js/assistant.js"></script>
+  <script type="module" src="js/builder.js"></script>
+</body>
+</html>
