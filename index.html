@@ -19,6 +19,16 @@
 </head>
 <body>
 
+  <header class="mobile-topbar">
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button"
+            aria-label="Zatvori navigaciju" aria-controls="sidebar" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
+    <p>Sastavi pametnije. Izaberi bolje.</p>
+  </header>
+
+  <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay" aria-hidden="true"></div>
+
   <div id="buildwise-loading" class="buildwise-loading" role="status" aria-label="BuildWise se učitava">
     <div class="buildwise-loading-content">
       <svg class="buildwise-logo" viewBox="0 0 120 120" aria-hidden="true">
@@ -41,9 +51,12 @@
   <div class="app">
 
     <!-- BOČNI MENI -->
-    <aside class="sidebar">
+    <aside id="sidebar" class="sidebar">
       <div class="logo">
-        <span class="logo-icon">⚙️</span>
+        <button id="sidebar-menu-toggle" class="logo-icon" type="button"
+                aria-label="Zatvori navigaciju" aria-controls="sidebar" aria-expanded="true">
+          ⚙️
+        </button>
         <h1>Pametni <span>PC Builder</span></h1>
       </div>
 
